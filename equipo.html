@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brote · Pantalla del equipo</title>
+  <link href="https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css" rel="stylesheet">
+  <link href="estilos.css" rel="stylesheet">
+</head>
+<body>
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+  <main>
+    <h1><span id="nombre">Cargando…</span> <span id="demo" class="demo" hidden>(datos de prueba)</span></h1>
+
+    <div class="tablero">
+      <section class="nes-container is-dark with-title">
+        <p class="title">Nuestra mascota</p>
+        <div id="mascota" class="mascota" aria-label="Mascota del equipo">🌱</div>
+        <div id="corazones" class="corazones"></div>
+        <progress id="salud" class="nes-progress is-success" value="0" max="100" aria-label="Salud de la mascota"></progress>
+        <div class="cifras">
+          <span>Salud<b id="salud-num">0%</b></span>
+          <span>Registros<b id="n-registros">0</b></span>
+          <span>Mismo día<b id="n-mismo-dia">0</b></span>
+        </div>
+      </section>
+
+      <section class="nes-container is-dark with-title">
+        <p class="title">Lo que hicimos este mes</p>
+        <div id="mural" class="mural" aria-label="Mural de registros del mes"></div>
+        <div class="leyenda">
+          <span class="l-oro">Mismo día</span>
+          <span class="l-hecho">Registrado</span>
+          <span class="l-vacio">Falta (meta <span id="n-meta">100</span>)</span>
+        </div>
+      </section>
+
+      <section class="nes-container is-dark with-title">
+        <p class="title">Registra desde tu celular</p>
+        <div class="qr">
+          <a id="qr-link" href="registrar.html"><img id="qr" alt="Código QR para registrar una intervención"></a>
+          <p>Escanea, toca 3 botones y mira cómo crece.</p>
+        </div>
+      </section>
+
+      <section class="nes-container is-dark with-title">
+        <p class="title">Equipos</p>
+        <nav id="liga" class="liga"></nav>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
