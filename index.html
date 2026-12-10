@@ -56,7 +56,97 @@
 </header>
 
 <main>
+
+<section class="bloque">
+  <div class="wrap">
+    <h2>El problema</h2>
+    <div class="problema">
+      <div class="cifras">
+        <p class="nes-container is-rounded cifra"><strong>25</strong> niños y niñas por equipo</p>
+        <p class="nes-container is-rounded cifra"><strong>~100</strong> intervenciones al mes</p>
+        <p class="nes-container is-rounded cifra"><strong>Día 30</strong> se registra casi todo</p>
+      </div>
+      <div class="texto">
+        <p>Un equipo psicosocial hace visitas, entrevistas, talleres y coordinaciones todo el mes. El registro en el sistema queda para el final, porque siempre hay algo más urgente.</p>
+        <p>Cuando por fin se registra, ya pasaron tres semanas. Se recuerda que hubo una visita, pero no qué dijo la mamá ni por qué el niño no fue al colegio ese martes. Ese detalle es lo que después sirve para acompañarlo bien.</p>
+        <p>Los equipos no tienen soporte técnico y no tienen tiempo para leer gráficos. Necesitan algo que se entienda de un vistazo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque claro">
+  <div class="wrap">
+    <h2>Cómo funciona</h2>
+    <ol class="pasos">
+      <li class="nes-container with-title">
+        <p class="title paso-num">1 · Registras</p>
+        <p>Un botón grande en el celular: qué hiciste y cuándo fue. Hoy, ayer o hace unos días. Toma diez segundos.</p>
+      </li>
+      <li class="nes-container with-title">
+        <p class="title paso-num">2 · Brote crece</p>
+        <p>Registrar el mismo día da 3 gotas, uno o dos días después da 2 y menos de una semana da 1. Después de eso el registro cuenta igual, pero no suma gotas. Nadie recibe un reto.</p>
+      </li>
+      <li class="nes-container with-title">
+        <p class="title paso-num">3 · El equipo lo ve</p>
+        <p>En la pantalla de la oficina aparece la mascota y un mural con una celda por intervención del mes. Las doradas se registraron el mismo día.</p>
+      </li>
+    </ol>
+    <div class="estados" aria-label="Estados de la mascota según la salud del equipo">
+      <span>🥀</span><span>🌱</span><span>🌿</span><span>🌳</span><span>🌸</span>
+    </div>
+    <p class="nota">De marchita a florecida según los registros a tiempo del mes.</p>
+  </div>
+</section>
+
+<section class="bloque">
+  <div class="wrap">
+    <h2>Hecho con Supabase</h2>
+    <div class="dos">
+      <div class="nes-container is-dark with-title">
+        <p class="title">Realtime</p>
+        <p>Cada registro entra a Postgres y la pantalla del equipo lo recibe al instante. La mascota reacciona sin recargar la página. Ese es el momento que engancha.</p>
+      </div>
+      <div class="nes-container is-dark with-title">
+        <p class="title">Postgres + RLS</p>
+        <p>Un trigger calcula los días de demora y las gotas. Las políticas RLS solo permiten leer y agregar registros: nada se edita ni se borra. No hay ninguna columna con datos de niños. Los equipos de esta demo son ficticios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque claro">
+  <div class="wrap">
+    <h2>Lo que viene <span class="tag nes-badge"><span class="is-warning">próximamente</span></span></h2>
+    <p>Hoy los equipos digitan dos veces: en su cuaderno y en el sistema oficial. La idea es que registren una sola vez.</p>
+    <div class="flujo" role="img" aria-label="Diagrama: el equipo escribe en Slack, un agente registra en el sistema oficial y Brote crece.">
+      <div class="nes-container is-rounded nodo">Equipo escribe en Slack</div>
+      <span class="flecha" aria-hidden="true">→</span>
+      <div class="nes-container is-rounded nodo">Agente arma el registro</div>
+      <span class="flecha" aria-hidden="true">→</span>
+      <div class="nes-container is-rounded nodo">Sistema oficial + Brote crece</div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque final">
+  <div class="wrap">
+    <h2>Pruébalo ahora</h2>
+    <p>Abre la pantalla de un equipo y registra desde tu celular. Vas a ver a la mascota reaccionar.</p>
+    <div class="ctas">
+      <a class="nes-btn is-success" href="equipo.html?e=1">Ver mi equipo</a>
+      <a class="nes-btn is-primary" href="registrar.html">Registrar</a>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer class="pie">
+  <div class="wrap">
+    <p>Hackathon Supabase · Santiago · 2026. Todos los datos son ficticios.</p>
+  </div>
+</footer>
 
 </body>
 </html>
