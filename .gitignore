@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.vercel/
+.env
+.env*.local
+.claude/settings.local.json
+.DS_Store
+
+# Privado: ideas, sesiones y método (solo local, el repo es público)
+sesiones/
+docs/
+.claude/
