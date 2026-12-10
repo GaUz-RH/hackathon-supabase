@@ -1,0 +1,64 @@
+:root {
+  --tinta: #212529;
+  --papel: #fffdf5;
+  --verde: #92cc41;
+  --pixel: "Press Start 2P", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3, .kicker, .nes-btn, .nes-balloon, .paso-num, .tag {
+  font-family: var(--pixel);
+}
+
+h1, h2, h3 { line-height: 1.5; margin: 0 0 1rem; }
+h1 { font-size: 1.15rem; }
+h2 { font-size: 1rem; }
+h3 { font-size: .8rem; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* Hero */
+.hero {
+  background: var(--tinta);
+  color: #fff;
+  padding: 2.5rem 0 3rem;
+}
+.hero-grid { display: grid; gap: 2rem; align-items: center; }
+.kicker { color: var(--verde); font-size: .75rem; margin: 0 0 1rem; }
+.lead { color: #d8dbe0; max-width: 40ch; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.ctas .nes-btn { font-size: .75rem; padding: .9rem 1rem; }
+.ctas .nes-btn:hover { text-decoration: none; }
+
+.mascota { display: grid; justify-items: center; gap: .75rem; }
+.globo { color: var(--tinta); font-size: .6rem; margin: 0; }
+.sprite {
+  width: 160px; height: 160px;
+  image-rendering: pixelated;
+  animation: respira 1.6s steps(2) infinite;
+}
+.vidas { margin: 0; }
+
+@keyframes respira {
+  50% { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sprite { animation: none; }
+}
+
+@media (min-width: 760px) {
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.25rem; }
+  .hero { padding: 4.5rem 0 5rem; }
+  .hero-grid { grid-template-columns: 1.4fr 1fr; }
+  .sprite { width: 224px; height: 224px; }
+}
