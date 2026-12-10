@@ -75,11 +75,11 @@ h3 { font-size: .8rem; }
 .dos { display: grid; gap: 1.75rem; }
 .dos .title { font-family: var(--pixel); font-size: .7rem; }
 
-.tag { font-size: .55rem; vertical-align: middle; margin-left: .5rem; }
+.tag { display: inline-block; font-size: .55rem; vertical-align: middle; margin-left: .5rem; padding: .4rem .5rem; background: #f7d51d; color: var(--tinta); }
 
 .flujo { display: grid; gap: .5rem; justify-items: stretch; text-align: center; margin-top: 1.5rem; }
 .nodo { margin: 0; font-size: .95rem; }
-.flecha { font-family: var(--pixel); transform: rotate(90deg); justify-self: center; }
+.flecha { font-family: var(--pixel); font-size: 1.2rem; transform: rotate(90deg); justify-self: center; }
 
 .final { background: var(--tinta); color: #fff; text-align: center; }
 .final .ctas { justify-content: center; }
