@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brote · Registrar</title>
+  <link href="https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css" rel="stylesheet">
+  <link href="estilos.css" rel="stylesheet">
+</head>
+<body>
+  <main>
+    <h1>Registré una intervención</h1>
+
+    <section id="p-equipo" class="paso">
+      <p>¿De qué equipo eres?</p>
+      <button class="nes-btn" data-equipo="1">Equipo Norte</button>
+      <button class="nes-btn" data-equipo="2">Equipo Sur</button>
+      <button class="nes-btn" data-equipo="3">Equipo Centro</button>
+    </section>
+
+    <section id="p-tipo" class="paso" hidden>
+      <p>¿Qué hiciste?</p>
+      <button class="nes-btn" data-tipo="visita">Visita</button>
+      <button class="nes-btn" data-tipo="entrevista">Entrevista</button>
+      <button class="nes-btn" data-tipo="taller">Taller</button>
+      <button class="nes-btn" data-tipo="coordinacion">Coordinación</button>
+    </section>
+
+    <section id="p-cuando" class="paso" hidden>
+      <p>¿Cuándo fue?</p>
+      <button class="nes-btn is-success" data-dias="0">Hoy</button>
+      <button class="nes-btn" data-dias="1">Ayer</button>
+      <button class="nes-btn" data-dias="4">Hace 2 a 6 días</button>
+      <button class="nes-btn" data-dias="8">Hace 7 días o más</button>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section id="p-gracias" class="paso gracias" hidden>
+      <p>¡Listo!</p>
+      <div class="grande" id="puntos"></div>
+      <p id="frase"></p>
+      <button class="nes-btn is-primary" id="otra">Registrar otra</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    const $ = s => document.querySelector(s);
+    const elegido = { equipo_id: Number(new URLSearchParams(location.search).get('e')) || null };
+    const FRASES = {
+      3: 'Registraste el mismo día: la historia de este niño queda contada como pasó.',
+      2: 'Muy bien. Con la memoria fresca, el registro sale fiel a lo que pasó.',
+      1: 'Sumó. La próxima, regístralo antes y la mascota crece más.',
+      0: 'Gracias por registrarlo. Pasó harto tiempo: anota lo que recuerdes y sigue adelante.',
+    };
+
+    function mostrar(id) {
+      document.querySelectorAll('.paso').forEach(p => (p.hidden = p.id !== id));
+    }
+    const inicio = () => mostrar(elegido.equipo_id ? 'p-tipo' : 'p-equipo');
+
+    document.addEventListener('click', async e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.equipo) { elegido.equipo_id = Number(b.dataset.equipo); mostrar('p-tipo'); }
+      else if (b.dataset.tipo) { elegido.tipo = b.dataset.tipo; mostrar('p-cuando'); }
+      else if (b.dataset.dias) {
+        b.disabled = true;
+        $('#error').textContent = '';
+        const { data, error } = await sb.from('registros').insert({
+          equipo_id: elegido.equipo_id,
+          tipo: elegido.tipo,
+          fecha_intervencion: restarDias(hoyChile(), Number(b.dataset.dias)),
+        }).select('puntos').single();
+        b.disabled = false;
+        if (error) { $('#error').textContent = 'No se pudo guardar. Revisa tu conexión e intenta de nuevo.'; return; }
+        $('#puntos').textContent = '💧+' + data.puntos;
+        $('#frase').textContent = FRASES[data.puntos];
+        mostrar('p-gracias');
+      }
+      else if (b.id === 'otra') inicio();
+    });
+
+    inicio();
+  </script>
+</body>
+</html>
