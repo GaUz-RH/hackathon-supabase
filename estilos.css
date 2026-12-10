@@ -49,6 +49,7 @@ h1 { font-size: 1.1rem; margin: 0 0 16px; }
   text-align: center;
   user-select: none;
   image-rendering: pixelated;
+  padding: 0.12em 0 0.18em;
 }
 .mascota.salta { animation: salto 0.9s steps(6) 2; }
 @keyframes salto {
@@ -78,10 +79,10 @@ h1 { font-size: 1.1rem; margin: 0 0 16px; }
 @keyframes brillo { 50% { background: var(--tinta); } }
 
 .leyenda { font-size: 0.6rem; display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
-.leyenda span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
-.leyenda .l-oro::before { background: var(--oro); }
-.leyenda .l-hecho::before { background: var(--verde); }
-.leyenda .l-vacio::before { background: var(--celda); }
+.leyenda > span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+.leyenda > .l-oro::before { background: var(--oro); }
+.leyenda > .l-hecho::before { background: var(--verde); }
+.leyenda > .l-vacio::before { background: var(--celda); }
 
 .liga { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.65rem; }
 .liga a { flex: 1 1 140px; text-decoration: none; color: var(--tinta); padding: 8px; border: 4px solid var(--celda); }
