@@ -1,0 +1,119 @@
+html, body, pre, code, kbd, samp, button, input {
+  font-family: "Press Start 2P", monospace;
+}
+
+:root {
+  --fondo: #10201a;
+  --tinta: #f4f1de;
+  --oro: #f7d51d;
+  --verde: #92cc41;
+  --celda: #2b3d33;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  line-height: 1.6;
+  -webkit-font-smoothing: none;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+a { color: var(--oro); }
+
+h1 { font-size: 1.1rem; margin: 0 0 16px; }
+
+.nes-container.is-dark { background: #0b1712; }
+.nes-container.with-title.is-dark > .title { background: #0b1712; }
+
+/* ---------- Pantalla del equipo ---------- */
+.tablero {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .tablero { grid-template-columns: 1.1fr 1fr; }
+}
+
+.mascota {
+  font-size: clamp(120px, 28vw, 260px);
+  line-height: 1;
+  text-align: center;
+  user-select: none;
+  image-rendering: pixelated;
+}
+.mascota.salta { animation: salto 0.9s steps(6) 2; }
+@keyframes salto {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-40px) scale(1.15); }
+  70% { transform: translateY(0) scale(0.95); }
+}
+
+.corazones { text-align: center; min-height: 64px; }
+.corazones .nes-icon { margin: 0 4px; }
+
+.cifras { display: flex; justify-content: space-between; gap: 12px; font-size: 0.7rem; flex-wrap: wrap; }
+.cifras b { color: var(--oro); font-size: 1rem; display: block; }
+
+.mural {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+.mural i {
+  aspect-ratio: 1;
+  background: var(--celda);
+}
+.mural i.hecho { background: var(--verde); }
+.mural i.oro { background: var(--oro); }
+.mural i.nuevo { animation: brillo 1.2s steps(4) 3; }
+@keyframes brillo { 50% { background: var(--tinta); } }
+
+.leyenda { font-size: 0.6rem; display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+.leyenda span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+.leyenda .l-oro::before { background: var(--oro); }
+.leyenda .l-hecho::before { background: var(--verde); }
+.leyenda .l-vacio::before { background: var(--celda); }
+
+.liga { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.65rem; }
+.liga a { flex: 1 1 140px; text-decoration: none; color: var(--tinta); padding: 8px; border: 4px solid var(--celda); }
+.liga a.activo { border-color: var(--oro); }
+
+.qr { display: flex; gap: 16px; align-items: center; font-size: 0.65rem; }
+.qr img { width: 140px; height: 140px; image-rendering: pixelated; background: #fff; padding: 6px; }
+
+.aviso {
+  position: fixed;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  z-index: 200;
+  background: var(--oro);
+  color: #111;
+  padding: 16px 20px;
+  border: 4px solid #111;
+  font-size: 0.85rem;
+  max-width: 92vw;
+  text-align: center;
+}
+.aviso[hidden] { display: none; }
+
+.demo { font-size: 0.55rem; color: var(--oro); }
+
+/* ---------- Registrar (celular) ---------- */
+.paso { display: grid; gap: 14px; }
+.paso[hidden] { display: none; }
+.paso .nes-btn { width: 100%; padding: 18px 8px; font-size: 0.85rem; }
+.paso p { font-size: 0.8rem; }
+.gracias { text-align: center; }
+.gracias .grande { font-size: 3rem; margin: 12px 0; color: var(--oro); }
+.gracias p { font-size: 0.75rem; }
+.error { color: #e76e55; font-size: 0.7rem; }
