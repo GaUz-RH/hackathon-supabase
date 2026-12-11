@@ -11,7 +11,7 @@ create table public.equipos (
 create table public.registros (
   id bigint generated always as identity primary key,
   equipo_id smallint not null references public.equipos(id),
-  tipo text not null check (tipo in ('visita','entrevista','taller','coordinacion')),
+  tipo text not null check (tipo in ('individual','familiar','comunitaria')),
   fecha_intervencion date not null,
   creado_en timestamptz not null default now(),
   dias int,
@@ -88,7 +88,7 @@ insert into public.equipos (id, nombre, programa, nna, meta_mes) values
 
 -- (equipo, días de atraso, cantidad): repartidos en lo que va del mes.
 insert into public.registros (equipo_id, tipo, fecha_intervencion, creado_en)
-select s.equipo, (array['visita','entrevista','taller','coordinacion'])[1 + g % 4],
+select s.equipo, (array['individual','familiar','comunitaria'])[1 + g % 3],
        (c.creado_en at time zone 'America/Santiago')::date - s.dias,
        c.creado_en
 from (values (1,0,60),(1,1,20),(1,4,5),

@@ -1,7 +1,7 @@
 equipo,tipo,fecha_intervencion
-Equipo Centro,visita,HOY
-Equipo Centro,entrevista,HOY
-Equipo Centro,taller,AYER
-Equipo Sur,coordinacion,HOY
-Equipo Sur,visita,HACE_3
-Equipo Norte,entrevista,HOY
+Equipo Centro,individual,HOY
+Equipo Centro,familiar,HOY
+Equipo Centro,comunitaria,AYER
+Equipo Sur,comunitaria,HOY
+Equipo Sur,individual,HACE_3
+Equipo Norte,familiar,HOY
